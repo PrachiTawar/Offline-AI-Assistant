@@ -1,0 +1,48 @@
+# ASTRA Configuration — config/settings.yaml
+# All settings are local. No network endpoints are defined here.
+
+# ── Audio ────────────────────────────────────────────────────────────
+audio:
+  sample_rate: 16000        # Hz — must match Vosk model
+  channels: 1               # Mono
+  chunk_samples: 1024       # Samples per read (~64ms @ 16kHz)
+  device_index: null        # null = system default mic; int = specific device
+
+# ── Wake / stop phrases ───────────────────────────────────────────────
+wake_phrase: "astra start"
+stop_phrase: "astra stop"
+
+# ── Vosk speech recognition ───────────────────────────────────────────
+vosk:
+  model_path: "models/vosk-model-en-us-0.22"   # Large model, high accuracy
+
+# ── Text-to-speech ────────────────────────────────────────────────────
+tts:
+  engine: "pyttsx3"         # Offline — uses Windows SAPI voices
+  rate: 175                 # Words per minute (default ~200)
+  volume: 1.0               # 0.0 – 1.0
+  voice_index: 0            # 0 = first available SAPI5 voice
+
+# ── Snap gesture detector ─────────────────────────────────────────────
+# Run 'python -m core.snap_calibrator' to auto-tune rms_threshold
+snap_detector:
+  rms_threshold: 4000       # RMS level that marks a snap spike onset
+                            # Raise if false triggers; lower if not detecting
+  transient_window_ms: 80   # Max ms a valid snap spike may last
+                            # Snaps are short (<80ms); speech/claps are longer
+  debounce_ms: 800          # Minimum gap between two snap detections
+
+# ── System control (Phase 3) ──────────────────────────────────────────
+system_control:
+  enabled: true             # Set false to disable volume/brightness/window
+
+# ── System tray icon (Phase 3) ───────────────────────────────────────
+tray:
+  enabled: true             # Set false to disable the system tray icon
+                            # Requires pystray + pillow
+
+# ── Privacy guarantees ────────────────────────────────────────────────
+privacy:
+  no_cloud: true
+  no_telemetry: true
+  no_logging_to_disk: true

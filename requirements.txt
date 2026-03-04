@@ -1,0 +1,75 @@
+# ASTRA — requirements.txt  (Phase 2)
+# All packages run 100% offline after installation.
+# No package here makes network calls at runtime.
+
+# ── Audio I/O ─────────────────────────────────────────────────────────
+pyaudio==0.2.14         # Cross-platform audio I/O (PyAudio wraps PortAudio)
+                        # Windows: install via pipwin or prebuilt wheel
+                        #   pip install pipwin && pipwin install pyaudio
+                        # OR: download .whl from https://www.lfd.uci.edu/~gohlke/pythonlibs/
+
+# ── Global hotkeys ────────────────────────────────────────────────────
+keyboard==0.13.5        # Low-level keyboard hook (requires admin on Windows)
+
+# ── Offline Speech-to-Text (Phase 2) ─────────────────────────────────
+vosk==0.3.45            # Offline STT — download model separately:
+                        #   https://alphacephei.com/vosk/models
+                        #   Recommended: vosk-model-small-en-us-0.15 (~40MB)
+
+# ── Offline Text-to-Speech (Phase 2) ─────────────────────────────────
+pyttsx3==2.90           # Wraps Windows SAPI — fully offline, no cloud
+
+# ── Config parsing (Phase 1+) ────────────────────────────────────────
+PyYAML==6.0.1           # Parse config/settings.yaml
+
+# ── Standard library only below this point — no install needed ────────
+# threading, struct, math, time, sys, subprocess, os
+# ASTRA — requirements.txt  (Phase 3)
+# All packages run 100% offline after installation.
+# No package makes network calls at runtime.
+
+# ── Audio I/O ─────────────────────────────────────────────────────────
+pyaudio==0.2.14
+# Windows install: pip install pipwin && pipwin install pyaudio
+# OR download .whl: https://www.lfd.uci.edu/~gohlke/pythonlibs/#pyaudio
+
+# ── Offline Speech-to-Text ────────────────────────────────────────────
+vosk==0.3.45
+# Model: vosk-model-en-us-0.22 (~1.8 GB)
+# Place at: astra/models/vosk-model-en-us-0.22/
+
+# ── Offline Text-to-Speech ────────────────────────────────────────────
+pyttsx3==2.90
+# Uses Windows SAPI5 — fully offline
+
+# ── Global hotkeys ────────────────────────────────────────────────────
+keyboard==0.13.5
+# Requires Administrator on Windows for global key capture
+
+# ── Config parsing ────────────────────────────────────────────────────
+PyYAML==6.0.1
+
+# ── Volume control (Phase 3) ─────────────────────────────────────────
+pycaw==20240210
+# Windows audio COM interface — fully offline
+# Alternative: install nircmd.exe (https://nirsoft.net/utils/nircmd.html)
+
+# ── Brightness control (Phase 3) ─────────────────────────────────────
+screen-brightness-control==0.23.0
+# Optional — falls back to built-in wmic if not installed
+# Only works on laptop built-in displays and DDC/CI monitors
+
+# ── Window management (Phase 3) ───────────────────────────────────────
+pywin32==306
+# Win32 API access for win32gui window operations
+# Install: pip install pywin32
+#          python -m pywin32_postinstall -install   (run once after install)
+
+# ── System tray icon (Phase 3) ────────────────────────────────────────
+pystray==0.19.5
+pillow==10.4.0
+# pystray: system tray icon framework
+# pillow:  generates coloured circle icons at runtime (no .ico files needed)
+
+# ── Standard library (no install needed) ─────────────────────────────
+# threading, queue, struct, math, json, re, time, sys, subprocess, os, ctypes
